@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap");
+
+// colors
+$white: hsl(0, 0%, 100%);
+$black: hsl(0, 0%, 0%);
+
+$dark-gray: hsl(0, 0%, 27%);
+$medium-dark-gray: hsl(0, 0%, 63%);
+$gray: hsl(0, 0%, 85%);
+
+$medium-light-gray: hsl(0, 0%, 94%);
+$light-gray: hsl(0, 0%, 98%);
+
+:root {
+  // typography
+  --ff: "League Spartan", sans-serif;
+
+  --fs-1: 4.8rem;
+  --fs-2: 4rem;
+  --fs-3: 1.6rem;
+  --fs-4: 1.5rem;
+
+  --fw-b: 700;
+  --fw-sb: 00;
+  --fw-m: 500;
+  --fw-r: 400;
+
+  --lh-1: 0.9;
+  --lh-2: 1;
+  --lh-3: 1.4;
+
+  --ls-1: -0.2rem;
+  --ls-2: 0.7rem;
+  --ls-3: -0.07rem;
+  --ls-4: -0.05rem;
+  --ls-5: -1.25rem;
+
+  //   spacing
+  --spacing-0: 0;
+  --spacing-xs: 1.6rem;
+  --spacing-s: 2.4rem;
+  --spacing-m: 3.2rem;
+  --spacing-l: 4.8rem;
+  --spacing-xl: 5.6rem;
+  --spacing-xxl: 6.4rem;
+}
+// reset
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%;
+}
+body {
+  min-height: 100vh;
+  font-size: var(--fs-3);
+}
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+}
+// text-presets
+@mixin text-preset-1 {
+  font-size: var(--fs-1);
+  font-weight: var(--fw-b);
+  line-height: var(--lh-1);
+  letter-spacing: var(--ls-1);
+}
+@mixin text-preset-2 {
+  font-size: var(--fs-2);
+  font-weight: var(--fw-b);
+  line-height: var(--lh-2);
+  letter-spacing: var(--ls-1);
+}
+@mixin text-preset-3($weight) {
+  font-size: var(--fs-3);
+  @if $weight == "bold" {
+    font-weight: var(--fw-b);
+    line-height: var(--lh-3);
+    letter-spacing: var(--ls-3);
+  } @else if $weight == "semi-bold" {
+    font-weight: var(--fw-sb);
+    line-height: var(--lh-2);
+    letter-spacing: var(--ls-3);
+  } @else if $weight == "medium" {
+    font-weight: var(--fw-m);
+    line-height: var(--lh-3);
+    letter-spacing: var(--ls-4);
+  }
+}
+@mixin text-preset-4 {
+  font-size: var(--fs-4);
+  font-weight: var(--fw-m);
+  line-height: var(--lh-2);
+  letter-spacing: var(--ls-5);
+}
+// breakpoint
+@mixin breakpoint($media) {
+  @if $media == "tablet" {
+    @media (min-width: 40rem) {
+      @content;
+    }
+  } @else if $media == "desktop" {
+    @media (min-width: 56.25rem) {
+      @content;
+    }
+  }
+}
+
+// flex
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+}
