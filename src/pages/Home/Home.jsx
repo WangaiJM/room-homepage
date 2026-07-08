@@ -20,7 +20,7 @@ const Home = () => {
               what you love.
             </p>
           </div>
-          <button>
+          <button className="btn">
             shop now
             <img src={Arrow} alt="Right direction arrow" />
           </button>
