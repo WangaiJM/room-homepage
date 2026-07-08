@@ -10,13 +10,9 @@ const Hero = () => {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    try {
-      fetch("./data.json")
-        .then((res) => res.json())
-        .then((data) => setImages(data));
-    } catch (error) {
-      console.log(error);
-    }
+    fetch("./data.json")
+      .then((res) => res.json())
+      .then((data) => setImages(data));
   }, []);
 
   const handleNext = () => {
@@ -52,20 +48,32 @@ const Hero = () => {
           }
 
           return (
-            <picture key={index} className={place}>
+            <picture
+              key={index}
+              className={place}
+              aria-hidden={index !== active}
+            >
               <source media="(min-width: 40rem)" srcSet={image.desktop} />
-              <img src={image.mobile} alt="" />
+              <img src={image.mobile} alt="" aria-hidden="true" />
             </picture>
           );
         })}
       </div>
 
       <div className="btn-dir">
-        <button className="btn  btn-prev" onClick={handlePrev}>
-          <img src={prevBtn} alt="Previous Button" />
+        <button
+          className="btn  btn-prev"
+          onClick={handlePrev}
+          aria-label="Previous slide"
+        >
+          <img src={prevBtn} alt="Previous" />
         </button>
-        <button className="btn  btn-next" onClick={handleNext}>
-          <img src={nextBtn} alt="Next Button" />
+        <button
+          className="btn  btn-next"
+          onClick={handleNext}
+          aria-label="Next slide"
+        >
+          <img src={nextBtn} alt="Next " />
         </button>
       </div>
     </section>

@@ -9,7 +9,13 @@ const Nav = () => {
   const [open, setOpen] = useState(false);
   return (
     <header>
-      <button className="btn hambuger" onClick={() => setOpen(true)}>
+      <button
+        className="btn hambuger"
+        onClick={() => setOpen(true)}
+        aria-label="Open navigation menu"
+        aria-expanded={open}
+        aria-controls="main-navigation"
+      >
         <img src={OpenMenu} alt="" />
       </button>
       <h1 className="logo">
@@ -18,8 +24,12 @@ const Nav = () => {
         </a>
       </h1>
 
-      <nav className={open ? `nav active` : `nav`}>
-        <button className="btn btn-close" onClick={() => setOpen(false)}>
+      <nav className={open ? `nav active` : `nav`} id="main-navigation">
+        <button
+          className="btn btn-close"
+          onClick={() => setOpen(false)}
+          aria-label="Close navigation menu"
+        >
           <img src={CloseMenu} alt="" />
         </button>
         <ul className="nav-list">
