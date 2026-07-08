@@ -1,1 +1,96 @@
 @use "../../index.scss" as *;
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  @include flex-row;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-l) var(--spacing-s);
+  z-index: 1;
+
+  .btn {
+    background-color: transparent;
+    border: none;
+    outline: none;
+  }
+
+  @include breakpoint("tablet") {
+    padding: var(--spacing-l) var(--spacing-xxl);
+    .hambuger {
+      display: none;
+    }
+  }
+
+  .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    @include breakpoint("tablet") {
+      position: relative;
+      left: 0;
+      transform: translateX(0);
+    }
+  }
+
+  .nav {
+    display: none;
+
+    &.active {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: $white;
+      @include flex-row;
+      align-items: center;
+      justify-content: space-around;
+
+      .nav-list {
+        @include flex-row;
+        justify-content: space-around;
+        width: 70%;
+
+        &__item {
+          padding-block: var(--spacing-m);
+          a {
+            @include text-preset-3("semi-bold");
+            color: $black;
+
+            &:hover {
+              border-bottom: 1px solid currentColor;
+            }
+          }
+        }
+      }
+    }
+
+    @include breakpoint("tablet") {
+      display: block;
+
+      .btn-close {
+        display: none;
+      }
+
+      &-list {
+        @include flex-row;
+        margin-inline-start: var(--spacing-l);
+        gap: var(--spacing-l);
+
+        &__item {
+          a {
+            padding-block: 0.4rem;
+            color: $white;
+            @include text-preset-3("semi-bold");
+
+            &:hover {
+              border-bottom: 1px solid currentColor;
+            }
+          }
+        }
+      }
+    }
+  }
+}

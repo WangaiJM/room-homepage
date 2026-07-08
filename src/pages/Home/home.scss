@@ -1,0 +1,36 @@
+@use "../../index.scss" as *;
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  &-info {
+    @include flex-col;
+    gap: var(--spacing-m);
+    padding: var(--spacing-l) var(--spacing-s);
+
+    &__content {
+      @include flex-col;
+      gap: var(--spacing-xs);
+
+      @include breakpoint("tablet") {
+        gap: var(--spacing-m);
+      }
+      @include breakpoint("desktop") {
+        gap: var(--spacing-l);
+      }
+
+      h2 {
+        @include text-preset-2;
+      }
+      p {
+        @include text-preset-3("medium");
+        color: $gray;
+      }
+    }
+  }
+
+  @include breakpoint("desktop") {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}

@@ -1,39 +1,43 @@
+import { useState } from "react";
+
 import Logo from "../../assets/images/logo.svg";
 import CloseMenu from "../../assets/images/icon-close.svg";
 import OpenMenu from "../../assets/images/icon-hamburger.svg";
 import "./nav.scss";
 
 const Nav = () => {
+  const [open, setOpen] = useState(false);
   return (
-    <nav>
-      <h1>
+    <header>
+      <button className="btn hambuger" onClick={() => setOpen(true)}>
+        <img src={OpenMenu} alt="" />
+      </button>
+      <h1 className="logo">
         <a href="/">
           <img src={Logo} alt="Room Company Logo Icon" />
         </a>
       </h1>
-      <ul className="nav-list">
-        <li className="list-item">
-          <a href="#!">home</a>
-        </li>
-        <li className="list-item">
-          <a href="#!">shop</a>
-        </li>
-        <li className="list-item">
-          <a href="#!">about</a>
-        </li>
-        <li className="list-item">
-          <a href="#!">contact</a>
-        </li>
-      </ul>
-      <button>
-        <a href="#!">
-          <img src={OpenMenu} alt="" />
-        </a>
-        <a href="#!">
+
+      <nav className={open ? `nav active` : `nav`}>
+        <button className="btn btn-close" onClick={() => setOpen(false)}>
           <img src={CloseMenu} alt="" />
-        </a>
-      </button>
-    </nav>
+        </button>
+        <ul className="nav-list">
+          <li className="nav-list__item">
+            <a href="#!">home</a>
+          </li>
+          <li className="nav-list__item">
+            <a href="#!">shop</a>
+          </li>
+          <li className="nav-list__item">
+            <a href="#!">about</a>
+          </li>
+          <li className="nav-list__item">
+            <a href="#!">contact</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
 };
 export default Nav;

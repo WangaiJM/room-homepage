@@ -21,7 +21,7 @@ $light-gray: hsl(0, 0%, 98%);
   --fs-4: 1.5rem;
 
   --fw-b: 700;
-  --fw-sb: 00;
+  --fw-sb: 600;
   --fw-m: 500;
   --fw-r: 400;
 
@@ -57,6 +57,7 @@ html {
 }
 body {
   min-height: 100vh;
+  font-family: var(--ff);
   font-size: var(--fs-3);
 }
 ul {
@@ -67,6 +68,13 @@ a {
 }
 img {
   max-width: 100%;
+  object-fit: cover;
+}
+.btn {
+  cursor: pointer;
+}
+.hidden {
+  display: none;
 }
 // text-presets
 @mixin text-preset-1 {

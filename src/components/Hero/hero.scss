@@ -1,0 +1,53 @@
+@use "../../index.scss" as *;
+
+.hero {
+  position: relative;
+
+  &-images {
+    height: 36rem;
+    position: relative;
+    overflow: hidden;
+
+    picture {
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transition: transform 0.3s ease;
+        width: 100%;
+      }
+      &.prev img {
+        transform: translateX(110%);
+        opacity: 0;
+      }
+      &.active img {
+        transform: translateX(0);
+      }
+      &.next img {
+        transform: translateX(-110%);
+        opacity: 0;
+      }
+    }
+  }
+
+  .btn-dir {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+    @include flex-row;
+
+    .btn {
+      height: 4rem;
+      width: 4rem;
+      border: none;
+
+      &.btn-prev {
+        background: $dark-gray;
+      }
+      &.btn-next {
+        background: $black;
+      }
+    }
+  }
+}

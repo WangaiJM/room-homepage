@@ -7,6 +7,7 @@ import prevBtn from "../../assets/images/icon-angle-left.svg";
 
 const Hero = () => {
   const [images, setImages] = useState([]);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     try {
@@ -18,22 +19,55 @@ const Hero = () => {
     }
   }, []);
 
+  const handleNext = () => {
+    setActive((prev) => {
+      return prev === images.length - 1 ? 0 : prev + 1;
+    });
+  };
+
+  const handlePrev = () => {
+    setActive((prev) => {
+      return prev === 0 ? images.length - 1 : prev - 1;
+    });
+  };
+
   return (
     <section className="hero">
       <Nav />
-      {images.map((image, index) => (
-        <picture key={index}>
-          <source media="(min-width: 40rem)" srcSet={image.desktop} />
-          <img src={image.mobile} alt="" />
-        </picture>
-      ))}
+      <div className="hero-images">
+        {images.map((image, index) => {
+          const prevIndex = active === 0 ? images.length - 1 : active - 1;
+          const nextIndex = active === images.length - 1 ? 0 : active + 1;
 
-      <button>
-        <img src={prevBtn} alt="Previous Button" />
-      </button>
-      <button>
-        <img src={nextBtn} alt="Next Button" />
-      </button>
+          let place;
+
+          if (index === active) {
+            place = "active";
+          } else if (index === prevIndex) {
+            place = "prev";
+          } else if (index === nextIndex) {
+            place = "next";
+          } else {
+            place = "hidden";
+          }
+
+          return (
+            <picture key={index} className={place}>
+              <source media="(min-width: 40rem)" srcSet={image.desktop} />
+              <img src={image.mobile} alt="" />
+            </picture>
+          );
+        })}
+      </div>
+
+      <div className="btn-dir">
+        <button className="btn  btn-prev" onClick={handlePrev}>
+          <img src={prevBtn} alt="Previous Button" />
+        </button>
+        <button className="btn  btn-next" onClick={handleNext}>
+          <img src={nextBtn} alt="Next Button" />
+        </button>
+      </div>
     </section>
   );
 };
